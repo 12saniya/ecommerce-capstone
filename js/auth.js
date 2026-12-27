@@ -1,17 +1,18 @@
-const BASE_URL = "https://fakestoreapi.com";
+const SESSION_KEY = "capstoneUser";
+const DEMO_USER = { username: "demo", password: "demo123" };
 
-async function request(path) {
-  const response = await fetch(BASE_URL + path);
-  if (!response.ok) {
-    throw new Error("Request failed with status " + response.status);
+export function login(username, password) {
+  if (username === DEMO_USER.username && password === DEMO_USER.password) {
+    localStorage.setItem(SESSION_KEY, username);
+    return true;
   }
-  return response.json();
+  return false;
 }
 
-export function getProducts() {
-  return request("/products");
+export function logout() {
+  localStorage.removeItem(SESSION_KEY);
 }
 
-export function getCategories() {
-  return request("/products/categories");
+export function getCurrentUser() {
+  return localStorage.getItem(SESSION_KEY);
 }
